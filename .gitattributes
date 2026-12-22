@@ -4,4 +4,5 @@
 config.txt text eol=lf
 *.bak text eol=lf
 SHA256SUMS text eol=lf
+IMAGE_SHA256.txt text eol=lf
 *.md text eol=lf
