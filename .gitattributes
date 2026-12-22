@@ -1,0 +1,7 @@
+# 保持补丁文件与 SHA256SUMS 的字节一致，避免跨平台换行符破坏校验
+*.dtb binary
+*.gz binary
+config.txt text eol=lf
+*.bak text eol=lf
+SHA256SUMS text eol=lf
+*.md text eol=lf
