@@ -6,7 +6,8 @@
 | 项目 | 内容 |
 |---|---|
 | 适用硬件 | 树莓派 5（BCM2712 + RP1），系统装在 USB SSD / 移动硬盘 |
-| 适用镜像 | `fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img`（内核 `6.18.18.c1188-trim`） |
+| 适用镜像 | `fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img`（内核 `6.18.18.c1188-trim`）；**必须使用此版本，不要用官网最新版** |
+| 镜像校验 | 见 [IMAGE_SHA256.txt](IMAGE_SHA256.txt)（`.img.gz` 的 SHA256：`3d6f4d83c0d53c3f75a2e1472e3a5b5f2133d4fac429d7493ec69bd17fc5de6d`） |
 | 现象 | 开机卡在 `Waiting for root device PARTUUID=4f262d1c-02...` |
 | 补丁大小 | 约 1.5 MB（3 个文件） |
 | 一键让 AI 帮忙 | 见 [AI-INSTALL.md](AI-INSTALL.md) |
@@ -29,6 +30,11 @@
 ### 准备
 - 树莓派 5 + **官方 5V/5A 电源**
 - USB 硬盘 / SSD（建议 ≥64G，**会被清空**）+ Windows 电脑 + 网线
+
+> ⚠️ **镜像版本必须锁死**：本补丁只适配 `fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz`（内核 `6.18.18.c1188-trim`）。
+> 下载其它版本（含官网更新版）时，initramfs 里的内核模块与内核版本对不上，补丁会失效、依然开不了机。
+> 下载后先按 [IMAGE_SHA256.txt](IMAGE_SHA256.txt) 核对 SHA256，一致再刷盘。镜像下载入口见本仓库 Releases / 视频简介。
+
 - 用 **Raspberry Pi Imager（官方）** 把飞牛镜像刷进 USB 硬盘：
   `Device 选 Raspberry Pi 5` → `OS 拉到底选 Use custom` → 选解压后的 `.img` → `Storage 认准 USB 硬盘` → `OS customization 选 NO` → 确认擦除写入 → `Write Complete`
 - 刷完后 Windows 会多出一个小小的 `boot` 盘（如 E: / F:）。**只看到这个小盘是正常的**，剩下的 Linux 分区 Windows 看不懂，别格式化。
@@ -72,6 +78,9 @@ sha256sum -c SHA256SUMS
 ```powershell
 # Windows PowerShell
 Get-FileHash bcm2712-rpi-5-b.dtb, initramfs-dwc3.cpio.gz, config.txt -Algorithm SHA256
+
+# 校验下载的镜像（与 IMAGE_SHA256.txt 比对）
+Get-FileHash fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz -Algorithm SHA256
 ```
 
 ---

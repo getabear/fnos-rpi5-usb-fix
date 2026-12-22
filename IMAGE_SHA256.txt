@@ -1,0 +1,24 @@
+# 唯一已验证可用的飞牛 OS 镜像版本
+
+本补丁（bcm2712-rpi-5-b.dtb + initramfs-dwc3.cpio.gz + config.txt）只针对下面这个镜像验证过。
+其他版本（包括飞牛官网后续更新的版本）内核与 dtb 可能不同，initramfs 里的内核模块会加载失败，导致依然无法开机。
+下载后请先核对 SHA256，确认一致再用 Raspberry Pi Imager 刷盘。
+
+Filename: fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz
+Size:     1946447697 bytes (约 1.81 GiB / 1.9 GB)
+SHA256:   3d6f4d83c0d53c3f75a2e1472e3a5b5f2133d4fac429d7493ec69bd17fc5de6d
+
+内核版本: 6.18.18.c1188-trim
+解压后镜像名: fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img
+
+---
+
+## 校验方法
+
+Linux / Git Bash（在本文件所在目录执行）:
+  sha256sum fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz
+
+Windows PowerShell:
+  Get-FileHash fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz -Algorithm SHA256
+
+输出必须与上面的 SHA256 完全一致。
