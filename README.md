@@ -7,6 +7,7 @@
 |---|---|
 | 适用硬件 | 树莓派 5（BCM2712 + RP1），系统装在 USB SSD / 移动硬盘 |
 | 适用镜像 | `fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img`（内核 `6.18.18.c1188-trim`）；**必须使用此版本，不要用官网最新版** |
+| 镜像下载 | [v1.0.0 Release · 1.9 GB](https://github.com/getabear/fnos-rpi5-usb-fix/releases/download/v1.0.0/fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz)（[Release 页面](https://github.com/getabear/fnos-rpi5-usb-fix/releases/tag/v1.0.0)） |
 | 镜像校验 | 见 [IMAGE_SHA256.txt](IMAGE_SHA256.txt)（`.img.gz` 的 SHA256：`3d6f4d83c0d53c3f75a2e1472e3a5b5f2133d4fac429d7493ec69bd17fc5de6d`） |
 | 现象 | 开机卡在 `Waiting for root device PARTUUID=4f262d1c-02...` |
 | 补丁大小 | 约 1.5 MB（3 个文件） |
@@ -33,7 +34,7 @@
 
 > ⚠️ **镜像版本必须锁死**：本补丁只适配 `fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz`（内核 `6.18.18.c1188-trim`）。
 > 下载其它版本（含官网更新版）时，initramfs 里的内核模块与内核版本对不上，补丁会失效、依然开不了机。
-> 下载后先按 [IMAGE_SHA256.txt](IMAGE_SHA256.txt) 核对 SHA256，一致再刷盘。镜像下载入口见本仓库 Releases / 视频简介。
+> 请从本仓库 [v1.0.0 Release](https://github.com/getabear/fnos-rpi5-usb-fix/releases/tag/v1.0.0) 下载 `.img.gz`，按 [IMAGE_SHA256.txt](IMAGE_SHA256.txt) 核对 SHA256，一致再解压刷盘。
 
 - 用 **Raspberry Pi Imager（官方）** 把飞牛镜像刷进 USB 硬盘：
   `Device 选 Raspberry Pi 5` → `OS 拉到底选 Use custom` → 选解压后的 `.img` → `Storage 认准 USB 硬盘` → `OS customization 选 NO` → 确认擦除写入 → `Write Complete`

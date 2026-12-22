@@ -7,6 +7,8 @@
 Filename: fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz
 Size:     1946447697 bytes (约 1.81 GiB / 1.9 GB)
 SHA256:   3d6f4d83c0d53c3f75a2e1472e3a5b5f2133d4fac429d7493ec69bd17fc5de6d
+Download: https://github.com/getabear/fnos-rpi5-usb-fix/releases/download/v1.0.0/fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz
+Release:  https://github.com/getabear/fnos-rpi5-usb-fix/releases/tag/v1.0.0
 
 内核版本: 6.18.18.c1188-trim
 解压后镜像名: fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img

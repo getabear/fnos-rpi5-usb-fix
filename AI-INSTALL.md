@@ -30,7 +30,9 @@
   SHA256: 3d6f4d83c0d53c3f75a2e1472e3a5b5f2133d4fac429d7493ec69bd17fc5de6d
 先问用户手上镜像的完整文件名，并引导用 PowerShell 核对哈希：
   Get-FileHash <镜像路径> -Algorithm SHA256
-文件名或哈希对不上 → 立刻停下，让他去仓库 Releases / 视频简介下载这个指定版本，不要刷别的镜像。
+文件名或哈希对不上 → 立刻停下，引导他从本仓库 v1.0.0 Release 下载这个指定版本：
+  https://github.com/getabear/fnos-rpi5-usb-fix/releases/download/v1.0.0/fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz
+下载完再次核对 SHA256，一致后才解压刷盘；不要刷别的镜像。
 确认一致后，再引导用 Raspberry Pi Imager 刷盘：
   Device 选 Raspberry Pi 5 → OS 拉到底选 Use custom → 选解压后的 .img
   → Storage 认准 USB 硬盘（看清容量，选错会清空电脑盘）→ OS customization 选 NO
@@ -89,7 +91,7 @@
 1. 用户已明确说出目标盘符，例如「我确认写入 E 盘」。没有这句话，禁止任何写入。
 2. 你已读取该盘根目录，确认存在原版 config.txt，且分区容量远小于 USB 硬盘总容量（符合 boot 分区特征）。
 3. 用户已确认这是刚刷完飞牛镜像的 USB 硬盘，不是电脑系统盘。
-4. 用户已核对所刷镜像为 fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz，SHA256 为 3d6f4d83c0d53c3f75a2e1472e3a5b5f2133d4fac429d7493ec69bd17fc5de6d。
+4. 用户已核对所刷镜像为 fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz，SHA256 为 3d6f4d83c0d53c3f75a2e1472e3a5b5f2133d4fac429d7493ec69bd17fc5de6d（权威下载地址：https://github.com/getabear/fnos-rpi5-usb-fix/releases/download/v1.0.0/fnos_Mainland-PE_arm_1.2.1011_bcm27xx_3137.img.gz ）。
 任一不满足，立刻停止并说明原因。
 
 【允许的操作，仅限以下四条】
